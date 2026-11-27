@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FBF6EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>유찬이 성장 달력 · 프로토타입</title>
+<title>우리 아기 성장 달력 · 프로토타입</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -200,10 +200,10 @@
   </header>
 
   <section class="hero">
-    <div class="avatar"><img id="heroImg" alt="유찬"></div>
+    <div class="avatar"><img id="heroImg" alt="우리 아기"></div>
     <div class="hero-txt">
       <div class="hero-line">
-        <span class="hero-name" id="heroName">유찬</span>
+        <span class="hero-name" id="heroName">우리 아기</span>
         <span class="age-chip" id="heroAge">D+300 · 9개월</span>
       </div>
       <div class="hero-sub" id="heroSub">2026년 2월 1일 태어남</div>
@@ -222,7 +222,7 @@
       <div class="card">
         <div class="cal-head">
           <button class="nav" id="calPrev" aria-label="이전 달">‹</button>
-          <div class="cal-title"><b id="calTitle">2026년 11월</b><i id="calSub">유찬 · 9개월</i></div>
+          <div class="cal-title"><b id="calTitle">2026년 11월</b><i id="calSub">우리 아기 · 9개월</i></div>
           <button class="nav" id="calNext" aria-label="다음 달">›</button>
         </div>
         <div class="wd" id="calWd">
@@ -298,7 +298,7 @@
       </div>
     </div>
     <div class="field"><label>날씨</label><div class="opts" id="dayWeather"></div></div>
-    <div class="field"><label>한 줄 메모</label><input type="text" id="dayMemo" maxlength="40" placeholder="오늘의 유찬 한 줄"></div>
+    <div class="field"><label>한 줄 메모</label><input type="text" id="dayMemo" maxlength="40" placeholder="오늘의 기록 한 줄"></div>
     <div class="sheet-actions">
       <button class="danger-btn" id="dayDelete">삭제</button>
       <button class="cta small" id="daySave">저장</button>
@@ -312,7 +312,7 @@
   <div class="sheet">
     <div class="grab"></div>
     <div class="sheet-head">
-      <div><div class="sh-title">사진 · 샘플 고르기</div><div class="sh-sub" id="libSub">내장된 유찬이 사진 + 일러스트 6종</div></div>
+      <div><div class="sh-title">사진 · 샘플 고르기</div><div class="sh-sub" id="libSub">내장된 샘플 사진 + 일러스트 6종</div></div>
       <button class="x" data-close>✕</button>
     </div>
     <div class="lib-grid" id="libGrid"></div>
@@ -328,7 +328,7 @@
       <div><div class="sh-title">아기 프로필</div><div class="sh-sub">이름과 생일을 바꾸면 D-day·개월수가 자동으로 다시 계산돼요</div></div>
       <button class="x" data-close>✕</button>
     </div>
-    <div class="field"><label>이름</label><input type="text" id="profName" maxlength="10" placeholder="유찬"></div>
+    <div class="field"><label>이름</label><input type="text" id="profName" maxlength="10" placeholder="우리 아기"></div>
     <div class="field"><label>생년월일</label><input type="date" id="profBirth"></div>
     <div class="sheet-actions">
       <button class="danger-btn" id="profReset">초기화</button>
@@ -473,15 +473,15 @@ function illUrl(kind){
 }
 
 /* ============ 3. 상태 ============ */
-const STORE_KEY = 'yuchan-growth-calendar-v1';
+const STORE_KEY = 'baby-growth-calendar-v1';
 const DEFAULT_STATE = {
-  profile:{name:'유찬', birth:'2026-02-01'},
+  profile:{name:'우리 아기', birth:'2026-03-01'},
   calendar:{
     '2026-11-14':{src:'photo:p2', weather:'snow', memo:'겨울 옷 입고 첫 외출'},
     '2026-11-21':{src:'photo:p5', weather:'sun',  memo:'소파 잡고 일어서기'},
-    '2026-11-27':{src:'photo:p6', weather:'sun',  memo:'오늘의 유찬'},
-    '2026-11-28':{src:'photo:p3', weather:'sun',  memo:'유찬이 300일 🎉'},
-    '2026-11-29':{src:'photo:p7', weather:'partly', memo:'부산 여행 🌊'}
+    '2026-11-27':{src:'photo:p6', weather:'sun',  memo:'오늘의 기록'},
+    '2026-11-28':{src:'photo:p3', weather:'sun',  memo:'첫 뒤집기 성공 🎉'},
+    '2026-11-29':{src:'photo:p7', weather:'partly', memo:'주말 나들이 🌊'}
   },
   ms:{photo:null, sample:'photo:p5', date:'2026-11-28', memo:'오늘 처음 혼자 섰어요!', frame:'arch', theme:'cream'},
   ps:{cells:['photo:p2','photo:p4','photo:p1','photo:p6','ill:bear','photo:p3','photo:p7','photo:p5','ill:bunny','ill:party','photo:p2b','ill:star']}
@@ -1158,13 +1158,13 @@ function openLib(target){ libTarget = target; openSheet('libSheet'); }
 function renderLib(){
   const photos = ['p1','p2','p3','p4','p5','p6','p7'].filter(k=>PHOTOS[k]);
   let html = photos.map(k=>
-    '<button class="lib-item" data-src="photo:'+k+'"><img src="'+PHOTOS[k]+'" alt=""><span class="lib-cap">유찬 사진</span></button>'
+    '<button class="lib-item" data-src="photo:'+k+'"><img src="'+PHOTOS[k]+'" alt=""><span class="lib-cap">샘플 사진</span></button>'
   ).join('');
   html += ILL_ORDER.map(k=>
     '<button class="lib-item" data-src="ill:'+k+'"><img src="'+illUrl(k)+'" alt=""><span class="lib-cap">일러스트</span></button>'
   ).join('');
   html += '<button class="lib-item more" id="libUpload"><span>＋</span>직접 올리기</button>';
-  $('#libSub').textContent = '내장된 유찬이 사진 ' + photos.length + '장 + 일러스트 ' + ILL_ORDER.length + '종';
+  $('#libSub').textContent = '내장된 샘플 사진 ' + photos.length + '장 + 일러스트 ' + ILL_ORDER.length + '종';
   $('#libGrid').innerHTML = html;
   $$('#libGrid .lib-item[data-src]').forEach(b=> b.addEventListener('click', ()=>{
     const src = b.dataset.src;
@@ -1245,8 +1245,8 @@ $('#btnProfile').addEventListener('click', ()=>{
   openSheet('profSheet');
 });
 $('#profSave').addEventListener('click', ()=>{
-  const n = ($('#profName').value||'').trim() || '유찬';
-  const b = $('#profBirth').value || '2026-02-01';
+  const n = ($('#profName').value||'').trim() || '우리 아기';
+  const b = $('#profBirth').value || '2026-03-01';
   state.profile = {name:n, birth:b};
   saveState(); closeSheet('profSheet');
   renderHero(); renderCalendar(); syncMsControls(); scheduleDraw();
